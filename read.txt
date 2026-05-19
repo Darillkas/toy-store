@@ -1,0 +1,34 @@
+# Перейти в папку с проектом
+cd C:\Users\darii\Desktop\toy_store
+
+# Установить streamlit
+pip install streamlit
+
+#Создание базы данных
+python create_database.py
+
+# Запустить приложение
+python -m streamlit run main.py
+
+Если не запускается Активируйте виртуальное окружение
+У вас в папке есть папка .venv - это виртуальное окружение. Сначала его нужно активировать:
+
+В PowerShell:
+
+powershell
+# Включите выполнение скриптов (нужно сделать 1 раз)
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+# Активируйте виртуальное окружение
+.\.venv\Scripts\Activate.ps1
+
+Создание картинки заглушки
+
+# Откройте PowerShell и выполните:
+Add-Type -AssemblyName System.Drawing
+$bmp = New-Object System.Drawing.Bitmap(300, 200)
+$g = [System.Drawing.Graphics]::FromImage($bmp)
+$g.Clear([System.Drawing.Color]::LightGray)
+$font = New-Object System.Drawing.Font("Arial", 14)
+$g.DrawString("НЕТ ФОТО", $font, [System.Drawing.Brushes]::Gray, 90, 85)
+$bmp.Save("C:\Users\DNS\Desktop\toy_store\static\placeholder.png")

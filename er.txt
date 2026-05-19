@@ -1,0 +1,57 @@
+┌─────────────────┐     ┌─────────────────┐
+│     users       │     │    products     │
+├─────────────────┤     ├─────────────────┤
+│ █ id (PK)       │     │ █ id (PK)       │
+│   role          │     │ ◆ article (UK)  │
+│   full_name     │     │   name          │
+│   login (UK)    │     │   unit          │
+│   password      │     │   price         │
+└─────────────────┘     │   supplier (FK)─┼───────┐
+                        │   manufacturer  │       │
+                        │   category      │       │
+                        │   discount      │       │
+                        │   stock_qty     │       │
+                        │   description   │       │
+                        │   photo_url     │       │
+                        └────────┬────────┘       │
+                                 │                │
+                                 │ product_article│
+                                 ▼                │
+┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
+│   order_items   │     │     orders      │     │   suppliers     │
+├─────────────────┤     ├─────────────────┤     ├─────────────────┤
+│ █ id (PK)       │     │ █ order_num(PK) │     │ █ id (PK)       │
+│ ◆ order_number  │────►│   order_date    │     │   name (UK)     │
+│ ◆ product_articl│     │   delivery_date │     └─────────────────┘
+│   quantity      │     │ pickup_poin(FK)─┼───────┐
+└─────────────────┘     │ customer_name   │       │
+                        │ pickup_code(UK) │       │
+                        │ order_status    │       │
+                        └────────┬────────┘       │
+                                 │                │
+                                 │ pickup_point_id│
+                                 ▼                │
+                        ┌─────────────────┐       │
+                        │  pickup_points  │       │
+                        ├─────────────────┤       │
+                        │ █ id (PK)       │       │
+                        │   address (UK)  │       │
+                        └─────────────────┘       │
+                                                   │
+                        ┌─────────────────┐       │
+                        │   categories    │       │
+                        ├─────────────────┤       │
+                        │ █ id (PK)       │       │
+                        │   name (UK)     │       │
+                        └─────────────────┘       │
+                                                   │
+                        ┌─────────────────┐       │
+                        │  (связь)        │       │
+                        │ products.supplier───────┘
+                        │  → suppliers.name       │
+                        └─────────────────────────┘
+ █ = Primary Key (первичный ключ)
+
+◆ = Foreign Key (внешний ключ)
+
+(UK) = Unique Key (уникальный ключ)
