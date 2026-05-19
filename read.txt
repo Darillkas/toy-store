@@ -32,3 +32,27 @@ $g.Clear([System.Drawing.Color]::LightGray)
 $font = New-Object System.Drawing.Font("Arial", 14)
 $g.DrawString("НЕТ ФОТО", $font, [System.Drawing.Brushes]::Gray, 90, 85)
 $bmp.Save("C:\Users\DNS\Desktop\toy_store\static\placeholder.png")
+
+
+
+
+
+все по очереди 
+
+# 3. Перейдите в папку проекта
+cd НАЗВАНИЕ_РЕПО
+
+# 4. Создайте виртуальное окружение
+python -m venv .venv
+
+# 5. Активируйте его
+.\.venv\Scripts\Activate.ps1
+
+# 6. Установите зависимости
+pip install streamlit Pillow
+
+# 7. Создайте базу данных
+python create_database.py
+
+# 8. Запустите приложение
+streamlit run main.py
